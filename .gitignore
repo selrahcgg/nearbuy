@@ -1,0 +1,39 @@
+# NearBuy — committed Gitignore (secrets, mail dumps and noise never enter Git).
+
+# ---------------------------------------------------------------------
+# Secrets (protection 11)
+# ---------------------------------------------------------------------
+# Everything a live deployment holds, and must never leak into a commit:
+/config/config.php
+/nearbuy-private/
+*.eml
+*.pem
+*.key
+
+# ---------------------------------------------------------------------
+# Vendored code (installed, not authored; re-download the chart when needed)
+# ---------------------------------------------------------------------
+/vendor/
+
+# ---------------------------------------------------------------------
+# Private runtime output
+# ---------------------------------------------------------------------
+/logs/
+/mail/
+*.log
+*.app.log
+
+# ---------------------------------------------------------------------
+# Editor / OS noise
+# ---------------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---------------------------------------------------------------------
+# Scratch / backup files
+# ---------------------------------------------------------------------
+*~
+*.local.php

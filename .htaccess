@@ -1,0 +1,36 @@
+# ======================================================================
+# NearBuy — Apache hardening (XAMPP, AllowOverride All).
+#
+# Line 1: no directory listings anywhere in this tree.
+# Line 2: pretty URLs fall back to the front page; real files still work.
+# Line 3: friendly 404 page for everything this project does not serve.
+#
+# The four include-only folders (php/ scripts/ config/ vendor/ sql/ docs/
+# logs/ mail/) are never reachable from a browser. Opening them returns the
+# same friendly "Page Not Found" page as any other missing address.
+# ======================================================================
+
+Options -Indexes
+
+DirectoryIndex index.php index.html
+
+ErrorDocument 404 /nearbuy/404.php
+
+<IfModule mod_alias.c>
+    # Block the code folders from ever being served as a page.
+    RedirectMatch 404 (?i)^/nearbuy/(php|scripts|config|vendor|sql|docs|logs|mail)(/|$)
+
+    # Block dotfiles: .git, .gitignore, .env, .ht* — none of them are assets.
+    RedirectMatch 404 (?i)/\.
+</IfModule>
+
+# Defense in depth: raw mail dumps and development data never get served,
+# even if a folder rewrite above were bypassed.
+<FilesMatch "(?i)\.(sql|eml|log|md|ini|bak|old|orig|sh|yml|yaml)$">
+    Require all denied
+</FilesMatch>
+
+# The committed config template and any stray real config are excluded.
+<FilesMatch "(?i)^config(\.sample)?\.php$">
+    Require all denied
+</FilesMatch>
