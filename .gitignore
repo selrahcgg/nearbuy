@@ -37,3 +37,6 @@ Desktop.ini
 # ---------------------------------------------------------------------
 *~
 *.local.php
+
+# Generated submission artifact (holds the demonstration credentials; never commit)
+/docs/*.docx

@@ -52,7 +52,7 @@ policy document: our own student number from the seeded config, our product conf
 
 - Login: username + password, CAPTCHA, then **two-step** — the session is only created after the
   e-mailed log-in code is accepted.
-- Seeded progressive lockout: 3 / 6 / 9 failed attempts → 19 / 38 / 76 seconds here, with
+- Seeded progressive lockout: 3 / 6 / 9 failed attempts → 20 / 40 / 80 seconds here, with
   alert e-mails at each new tier.
 - IP blocking: 15 failures from one IP within the 10-minute window block the IP for 10 minutes.
 - CAPTCHA on login is logged (`CAPTCHA_FAILED`) but does not count toward lockout.
@@ -91,7 +91,7 @@ credentials.
 ## What is still pending
 
 - Confirm your real student number for `seed.student_no`. The build, the seed table and this
-  document use the lab default `2023-00147`; if your number differs, the seed, the SQL dump and
+  document use your personal seed (D1 = 5, D2 = 6); if your number differs, the seed, the SQL dump and
   this document must be regenerated.
 - A live run of the demo checklist on demo day (register → verify → login → lockout → reset →
   dashboard → `php scripts/monitor.php`).

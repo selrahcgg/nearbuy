@@ -1,36 +1,41 @@
-# NearBuy — Threat Model
+# NearBuy — Threat Model (Appendix B)
 
-Handout §12 lists thirteen protections. This document contains **one row per protection**: the
-threat, the weakness it exploits, the countermeasure that was built, the CIA triad part it
-defends, and how it was tested.
+One row per protection required by the handbook (§12). **Protection · Threat · Vulnerability ·
+Implementation · Expected result**. CIA column retained: C = confidentiality, I = integrity,
+A = availability.
 
-| # | Threat | Vulnerability it exploits | Countermeasure (built) | CIA | How I tested it |
-|---|---|---|---|---|---|
-| 1 | SQL injection | User input joined into SQL strings | Prepared statements (`PDO::ATTR_EMULATE_PREPARES = false`) for **every** query in `php/db.php`, `php/logger.php`, `php/users.php`, `php/otp.php`, `php/monitoring.php`, the page handlers and the scripts | C, I | Typed `' OR '1'='1` into the username on log-in and forgot password; the login was refused ("Invalid username or password") and a `LOGIN_FAILED` row was written with the literal string — the server never executed it as SQL |
-| 2 | Cross-site scripting (XSS) | Reflected/stored data printed raw | `htmlspecialchars()` (`ENT_QUOTES`) through `e()` in `php/helpers.php` for every page and every dashboard value; log data is escaped on `dashboard.php`; the JS uses `textContent` only | C | Typed `<script>alert(1)</script>` into the login username and into the dashboard's username filter; the page showed escaped text and no script ran |
-| 3 | CSRF | Browser allows forms to be sent cross-site | A 32-byte random `csrf_token` in every POST form, verified on the server in `nb_require_csrf()`; requests without it get HTTP 400 and a `CSRF_REJECTED` log | A, C | Removed the token with browser tools → the form was rejected (400); same for the logout form |
-| 4 | Username enumeration | "Invalid username" vs "Invalid password" differ, revealing accounts | Identical messages for a wrong username and a wrong password in `login.php` and `forgot_password.php` | C | Compared the two messages side by side — byte-identical |
-| 5 | IP blocking | A single IP guessing many accounts succeeds | 10-minute failure window; at the seeded threshold of 15 failures from one IP, `ip_blocks` blocks it for 10 minutes and logs `IP_BLOCKED` | C | Seeded log contains 16 `LOGIN_FAILED` rows from `203.0.113.45`; `php scripts/monitor.php` wrote the `IP_OVER_THRESHOLD` flag; direct DB check confirmed the row |
-| 6 | Session hijacking / abuse | Sessions persist; browsers are stealable | `session_regenerate_id(true)` at log-in; HttpOnly + SameSite=Lax + Secure (when HTTPS) cookies; seeded idle timeout enforced server-side on every request; log-out destroys the session | A, C | Idle the session, then reload — the server logged `SESSION_TIMEOUT` and the session is gone; log-out revokes immediately |
-| 7 | Reuse of old passwords | Users reuse passwords | `password_history` keeps the hashes of the last 3 passwords; change refused with "You cannot reuse a recent password." | C | Tried to change to the current password → refused |
-| 8 | Bot form spam | Bots post forms without seeing them | Honeypot field `website` in the registration form: filled → the form is silently rejected and a `HONEYPOT_TRIGGERED` event is logged. Not shown, not validated anywhere else | A | Filled the hidden field and submitted → no account was created, the event was in the log |
-| 9 | Evidence loss / tampering | The log is editable | `activity_log` is append-only: triggers `activity_log_no_update` / `activity_log_no_delete` reject UPDATE/DELETE at the database level; the application never issues them | A, I | `UPDATE activity_log SET ...` from the DB returns the SQLSTATE `45000` error; the app never runs UPDATE/DELETE on that table |
-| 10 | Information disclosure | Errors, PHP notices, or wrong values leak internals | Users never see PHP or SQL errors: the exception handler writes to the private log; forms show friendly messages; `errors.php`-style page shows only a code + text | A, C | Submitted a malformed OTP and a non-existent username: only friendly messages |
-| 11 | Secrets in the code | Credentials in files that are committed or served | Config secrets live in `C:\xampp\nearbuy-private\config.php` (outside the web root) and `config/config.sample.php` holds only fakes; `.htaccess` returns 404 for `config/`; Git history was checked | C, I | `git log -S` searched for real secrets; none |
-| 12 | Defacement / caching attacks | Files served, stale content | `Options -Indexes`; `.htaccess` + `404.php`; security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, …) on every page | A, C | Opening `/nearbuy/php/` and `/nearbuy/scripts/monitor.php` returns "Page Not Found" |
-| 13 | Data readable at rest by attackers | Database contents are plain text | Passwords, answers and OTPs are one-way hashes; the TIN is encrypted with **AES-256-CBC** (`openssl_encrypt` + random IV, `php/crypto.php`) and decrypted only on `profile.php` for the owner | C, I | `SELECT` from `users` shows the TIN base64-ciphertext; `profile.php` for the owner shows the plain TIN |
+| # | Protection | Threat | Vulnerability | Implementation | Expected result | CIA |
+|---|---|---|---|---|---|---|
+| 1 | SQL injection | Attacker injects SQL | User input joined into SQL strings | PDO with `ATTR_EMULATE_PREPARES = false`; every query in `php/db.php`, `php/logger.php`, `php/users.php`, `php/otp.php`, `php/monitoring.php`, the pages and the scripts is a prepared statement | `' OR '1'='1` is stored/compared as text; no query is altered; the attempt appears in the log | C, I |
+| 2 | Cross-site scripting (XSS) | Attacker stores/reflects script | Untrusted value printed raw | `htmlspecialchars()` via `e()` for every rendered value, including dashboard log data; `js/dashboard.js` uses `textContent`/`createElement` only | `<script>alert(1)</script>` is displayed as text and never executes | C, I |
+| 3 | CSRF | Cross-site form post | Browser sends cookies cross-site automatically | 32-byte `csrf_token` in every POST form; `nb_require_csrf()` validates it server-side; failures get HTTP 400 and a `CSRF_REJECTED` log | Removing the token with browser tools refuses the request | A, C |
+| 4 | Username enumeration | Attacker learns which accounts exist | Different messages for unknown user vs wrong password | Identical messages in `login.php` and `forgot_password.php`; forgot-password proceeds to the same question screen for unknown users | Wrong username and wrong password are indistinguishable | C |
+| 5 | IP blocking | One host guesses many accounts | No per-host limit | `ip_blocks` + the 10-minute failure window; at the seeded **14** failures from one IP the address is blocked 10 minutes and `IP_BLOCKED` is logged | Seed data (16 failures from `203.0.113.45`) is blocked and flagged | A, C |
+| 6 | Session hardening | Session theft/replay | Long-lived, readable sessions | `session_regenerate_id(true)` at log-in; HttpOnly + SameSite=Lax (+Secure on HTTPS) cookies; seeded **5-minute** idle timeout enforced server-side; log-out destroys the session | Old session ID is unusable; idle sessions expire even with the back button | A, C |
+| 7 | Password history | Reusing an old password | Nothing remembers previous hashes | `password_history` stores hashes of the last 3 passwords; reuse refused with "You cannot reuse a recent password." | Changing back to a recent password fails | C |
+| 8 | Honeypot | Bot form spam | Bots submit every field | Hidden `website` field in the registration form; if filled, the submission is silently refused and `HONEYPOT_TRIGGERED` is logged | Bots create no accounts; humans are unaffected | A |
+| 9 | Activity log | Evidence tampering/loss | Log rows can be edited | Append-only `activity_log`; triggers `activity_log_no_update` / `activity_log_no_delete` reject UPDATE/DELETE (SQLSTATE 45000); the application never issues them | Log cannot be altered or erased, even from the database | A, I |
+| 10 | Error handling | Information disclosure via errors | PHP/SQL errors shown to users | Exception/shutdown handlers write to the private log; users get a friendly page; validation messages only | No SQL, path or credential detail reaches the browser | A, C |
+| 11 | Secrets management | Credentials leak | Secrets in committed/served files | Real config outside the web root (`.gitignore`); `config/config.sample.php` has fakes; `.htaccess` 404s `config/`; history searched for the AES key and App Password | Nothing secret is committed or served | C, I |
+| 12 | Security headers | Clickjacking, MIME sniffing, caching of protected pages | Missing response headers | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, CSP, `X-XSS-Protection: 0`, `Cache-Control: no-store`, `Pragma`, `Expires` on every page | Headers verified in the network tab | A, C |
+| 13 | Encryption at rest | Database readable by an intruder | Sensitive field stored in clear text | TIN encrypted with AES-256-CBC (`openssl_encrypt`, random IV, key outside the web root); passwords/answers/OTPs are one-way hashes | `tin_encrypted` is unreadable ciphertext; only the owner sees the plain value on `profile.php` | C, I |
 
-### Extra testing of the seeded attack data
+## Seeded attack data (all four monitor patterns fire)
 
-The seeded log contains planted attacks (from the `203.0.113.45` range and two other IPs): the
-`monitor` script writes `IP_OVER_THRESHOLD` (`203.0.113.45`, 16 failures), `ACCOUNT_TARGETED`
-(`jdelacruz`, 4 IPs), `OTP_GUESSING` (`mreyes`, 5 wrong OTPs in 10 minutes) and
-`OFF_HOURS_LOGIN` (`jdelacruz` at 02:30 A). All of them appear on the dashboard under "Flags" and in `php scripts/monitor.php`'s console
-summary. The dashboard also shows the freshly generated flags after running the script.
+`scripts/make_seed.php` plants a realistic attack history: 16 failed log-ins for `203.0.113.45`
+across 8 usernames, `jdelacruz` attacked from 4 different IPs, 5 wrong OTPs for `mreyes` inside
+10 minutes, and an off-hours successful log-in (`jdelacruz`, 02:30). Running
+`php scripts/monitor.php` writes the four flags:
 
-### Verification of the read-only dashboard
+| Pattern | Severity | Target |
+|---|---|---|
+| `IP_OVER_THRESHOLD` | HIGH | `203.0.113.45` (16 failures ≥ 14) |
+| `ACCOUNT_TARGETED` | MED | `jdelacruz` (4 IPs) |
+| `OTP_GUESSING` | MED | `mreyes` (5 in 10 min) |
+| `OFF_HOURS_LOGIN` | LOW | `jdelacruz` (02:30) |
 
-`dashboard.php` renders, `dashboard_data.php` returns 403 when there is no admin session, and
-`php scripts/monitor.php` detects the four patterns. The auto-refresh stops counting as activity
-(`NB_NO_ACTIVITY_UPDATE`), so the idle timeout still fires while an admin sits quietly — and the
-next poll answers 403, where `dashboard.js` redirects to `login.php?timeout=1`.
+## Read-only dashboard verification
+
+`dashboard_data.php` answers **403** without an admin session; the auto-refresh defines
+`NB_NO_ACTIVITY_UPDATE` so polling does not reset the idle timer, and on 403 `js/dashboard.js`
+redirects to `login.php?timeout=1`. Escaping of attacker-controlled log data is covered by row 2.

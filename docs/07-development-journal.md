@@ -5,8 +5,8 @@ same clock the activity log uses). The journal records every step; the deliverab
 
 ## Week 1 (16–22 November 2026) — Planning and setup
 
-- Read the handout end to end, chose the NearBuy idea, filled the seed table for `2023-00147`
-  (D1 = 4, D2 = 7) and wrote the system proposal.
+- Read the handout end to end, chose the NearBuy idea, filled the seed table for the student number ending in 56
+  (D1 = 5, D2 = 6) and wrote the system proposal.
 - Planned the schema (users, answers, OTPs, log, flags, IP blocks, password history), the 13
   protections, the dashboard elements and the monitoring script rules.
 - Verified the XAMPP stack (Apache 2.4, MariaDB 10.4.32, PHP 8.0.30, GD, phpMyAdmin) and the
@@ -41,7 +41,7 @@ same clock the activity log uses). The journal records every step; the deliverab
   single-use, 60s resend cooldown and 3/15min resend limit; `nb_pending_otp()` holds the flow in
   the session for 15 minutes.
 - `php/captcha.php` — 6-char alphabet without visually confusing characters, 60s lifetime.
-- `php/users.php` — account state: progressive lockout (19/38/76s), IP blocking (15/10min),
+- `php/users.php` — account state: progressive lockout (20/40/80s), IP blocking (14/10min),
   password history (last 3), lockout + password-change alerts.
 - `php/monitoring.php` — dashboard queries with filters and the four monitor patterns' helpers.
 - `php/layout.php` — page shell: prospect name above the header, upper-right links (state
@@ -134,6 +134,6 @@ same clock the activity log uses). The journal records every step; the deliverab
 ## Remaining item for the student
 
 - Confirm the real student number for `seed.student_no` (the build and all documents use
-  `2023-00147`; if yours differs, the seed, the SQL dump and the documentation must be regenerated).
+  the personal seed (D1 = 5, D2 = 6); if yours differs, the seed, the SQL dump and the documentation must be regenerated).
 - One live run of the handout demo checklist (register → verify → login → lockout → reset →
   dashboard → `php scripts/monitor.php`) on demo day.

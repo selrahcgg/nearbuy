@@ -10,7 +10,7 @@ each exact message to the field and page that displays it. Client-side messages 
 |---|---|---|
 | `id_number` | `ID Number is required.` `ID Number must follow the format xxxx-xxxx.` `This ID Number is already registered.` | Registration |
 | `birthdate` | `Birthdate is required.` `Please enter a valid birthdate (YYYY-MM-DD).` `Birthdate cannot be in the future.` `You must be at least 18 years old to register.` | Registration |
-| `first_name` | `First Name is required.` `Do not use all capital letters.` `Numbers are not allowed in First Name.` `Special characters are not allowed in First Name.` `Double space is not allowed.` `Three consecutive identical letters are not allowed.` `First Name must be at least 2 characters.` `First Name must not exceed 27 characters.` `First letter of your name must be capital.` `Each word must start with a capital letter and the rest must be in lowercase.` | Registration |
+| `first_name` | `First Name is required.` `Do not use all capital letters.` `Numbers are not allowed in First Name.` `Special characters are not allowed in First Name.` `Double space is not allowed.` `Three consecutive identical letters are not allowed.` `First Name must be at least 2 characters.` `First Name must not exceed 26 characters.` `First letter of your name must be capital.` `Each word must start with a capital letter and the rest must be in lowercase.` | Registration |
 | `middle_name` | Same set, with `Middle Name` instead of `First Name`. | Registration |
 | `last_name` | Same set, with `Family Name`. | Registration |
 | `name_extension_other` | `Please enter your name extension or choose "Other" only if you have one.` `Name Extension must be a Roman numeral such as I, II, III, IV, IX or X.` | Registration |
@@ -18,8 +18,8 @@ each exact message to the field and page that displays it. Client-side messages 
 | `barangay` / `city` / `province` / `country` | `<Label> is required.` `Double space is not allowed.` `<Label> may contain letters and spaces only.` `<Label> must be in Title Case, not all capital letters.` `<Label> must be in Title Case (for example, Butuan City).` `<Label> must be 2 to 50 characters.` | Registration |
 | `zip_code` | `ZIP Code is required.` `ZIP Code must be exactly 4 digits.` | Registration |
 | `email` | `Email is required.` `Email must not contain spaces.` `Email must not exceed 100 characters.` `Please enter a valid email address.` `This email is already registered.` | Registration |
-| `username` | `Username is required.` `Username must use letters and numbers only and start with a letter.` `Username must be at least 7 characters.` `Username must not exceed 18 characters.` `This username is already taken.` `You have reached the limit of 3 resends in 15 minutes. Please try again later.` (resend-specific) | Registration |
-| `password` | `Password is required.` `Password must be at least 11 characters.` `Password must not exceed 64 characters.` `Your password is too weak. Use at least 11 characters with upper case, lower case, numbers or symbols.` | Registration |
+| `username` | `Username is required.` `Username must use letters and numbers only and start with a letter.` `Username must be at least 8 characters.` `Username must not exceed 17 characters.` `This username is already taken.` `You have reached the limit of 3 resends in 15 minutes. Please try again later.` (resend-specific) | Registration |
+| `password` | `Password is required.` `Password must be at least 10 characters.` `Password must not exceed 64 characters.` `Your password is too weak. Use at least 10 characters with upper case, lower case, numbers or symbols.` | Registration |
 | `password_confirm` | `Re-enter Password is required.` `Passwords do not match.` | Registration |
 | `answer_a` / `answer_b` / `answer_c` | `Your Answer is required.` `Your Answer may contain letters and spaces only.` `Your Answer must be 2 to 50 characters.` `Double space is not allowed in Your Answer.` | Registration |
 | `answer_a_confirm` / … | `Re-enter Answer is required.` `Answers do not match.` | Registration |
@@ -64,7 +64,7 @@ each exact message to the field and page that displays it. Client-side messages 
 
 | Field | Server message(s) | Page |
 |---|---|---|
-| `password` | `Enter Password is required.` `Password must be at least 11 characters.` `Your password is too weak. Use at least 11 characters with upper case, lower case, numbers or symbols.` `You cannot reuse a recent password.` | Change Password |
+| `password` | `Enter Password is required.` `Password must be at least 10 characters.` `Your password is too weak. Use at least 10 characters with upper case, lower case, numbers or symbols.` `You cannot reuse a recent password.` | Change Password |
 | `password_confirm` | `Re-enter Password is required.` `Mismatch Password.` | Change Password |
 
 ## Dashboard

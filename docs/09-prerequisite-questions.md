@@ -1,38 +1,38 @@
 # NearBuy — Prerequisite Questions
 
-## Already configured
+## Configured
 
-- **Gmail SMTP**: the App Password is configured in `C:\xampp\nearbuy-private\config.php` and a
-  real test e-mail was delivered (`transport = "smtp"`, no error). Every OTP and alert goes to the
-  account's registered inbox; the spool at `C:\xampp\nearbuy-private\mail\` remains the safety net.
-- **Test accounts**: one administrator and two members — `admin`, `jdelacruz`, `mreyes` — with
-  known passwords and readable inboxes (see `docs/08-test-accounts.md`).
-- **SQL dump**: `sql/nearbuy_dump.sql` (all tables, seeded records).
+- **Personal seed**: D1 = 5, D2 = 6 (student number ending in 56). Only the last two digits matter;
+  the full number lives only in `C:\xampp\nearbuy-private\config.php`.
+- **Gmail SMTP**: the App Password is configured in the private config; a real test e-mail was
+  delivered (`transport = "smtp"`). The spool at `C:\xampp\nearbuy-private\mail\` remains the
+  fallback.
+- **Test accounts**: `admin`, `jdelacruz`, `mreyes` — roles and inboxes in
+  `docs/08-test-accounts.md`; passwords in the private credentials document.
+- **SQL dump**: `sql/nearbuy_dump.sql` (all tables, seeded records; import-tested).
 
-## Still to confirm
+## Still to confirm (manual action)
 
-**Your real student number** for `seed.student_no`. The build, the seed table, the SQL dump and
-the documentation all use the lab default **`2023-00147`** (D1 = 4, D2 = 7 → username 7–18,
-password 11, names 27, lockout 19/38/76 s, OTP 4 min, idle 9 min, IP threshold 15, questions
-Q8/Q3/Q5).
+**The full student number.** The build uses a placeholder ending in **56**
+(`2023-00156`). If your real number differs in its leading digits, that changes nothing (only the
+last two digits matter), but you may want the real number in the private config for the record.
+If the last two digits are not 56, everything below must be regenerated:
 
-If your real number differs:
-
-1. Change only `seed.student_no` in `C:\xampp\nearbuy-private\config.php`.
-2. Run `php scripts/make_seed.php` to regenerate `sql/seed.sql`.
-3. Reload the database:
-   `mysql -u root < sql/schema.sql` then `mysql -u root < sql/seed.sql`.
-4. Run `php scripts/monitor.php` and regenerate `sql/nearbuy_dump.sql`.
+1. Set `seed.student_no` in `C:\xampp\nearbuy-private\config.php` (private config only).
+2. `php scripts/make_seed.php` → regenerates `sql/seed.sql`.
+3. Reload: `mysql -u root < sql/schema.sql` then `mysql -u root < sql/seed.sql`.
+4. `php scripts/monitor.php`, then regenerate `sql/nearbuy_dump.sql`.
 5. Regenerate `docs/NearBuy-Documentation.docx`.
 
-## Final demo checklist (handout section 18)
+## Final demo checklist (handbook §18)
 
 - Open the database: no readable password, answer, OTP or encrypted field.
 - JavaScript off → the server still rejects bad input.
-- Fail log-in 3 times → locked; reload, clear cookies, re-enable the button → still refused.
+- Fail log-in 3 times → locked for 20 s; reload, clear cookies, re-enable the button → still refused.
 - Alert e-mail arrives with time, IP and browser.
 - OTP step: typing the profile URL directly sends you back.
 - Change Password URL directly → "Access denied".
 - Wrong OTP 3 times, then the right one → the right one fails (cancelled).
+- Forgotten password after **3** failures → Forgot Password link appears.
 - `php scripts/monitor.php` detects the four patterns and writes flags.
-- The dashboard shows every element in handout section 13.2.
+- The dashboard shows every element in handbook §13.2.

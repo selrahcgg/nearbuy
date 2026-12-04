@@ -46,7 +46,7 @@ at least 3 classes. Everything else is **Medium**, which is accepted. On registr
 Change Password, Weak is refused with:
 
 ```
-Your password is too weak. Use at least 11 characters with upper case, lower case, numbers or symbols.
+Your password is too weak. Use at least 10 characters with upper case, lower case, numbers or symbols.
 ```
 
 The strength meter is *client-side advice only*: the server is the authority, and the login page's
@@ -144,20 +144,22 @@ none of them ever appear in history.
 
 ## 14. The student number that the seed uses
 
-The handout asks us to change only `seed.student_no`; every timer/limit follows. We are using the
-lab default `2023-00147` (D1 = 4, D2 = 7) and have not touched it yet — see
-`docs/09-prerequisite-questions.md`.
+The handout asks us to change only `seed.student_no`; every timer/limit follows. We use the
+personal seed **D1 = 5, D2 = 6** (the student number ending in 56), kept only in the private
+config. `nb_seed()` throws if it is missing or malformed — it never falls back to another student's
+number. See `docs/09-prerequisite-questions.md`.
 
-## 15. Advertised account credentials (demo accounts)
+## 15. Demonstration account credentials
 
-Seeded, verified accounts (used to demo the login and the dashboard):
+Seeded, verified accounts (one administrator, two members):
 
-- `admin` / `Admin@NearBuy2026` — role administrator — `charlsowen.aradillos@csucc.edu.ph`
-- `jdelacruz` / `Juan@NearBuy2026` — member — `owenaradillos30@gmail.com`
-- `mreyes` / `Maria@NearBuy2026` — member — `owenaradillos30+nearbuy@gmail.com`
+- `admin` — administrator
+- `jdelacruz` — member
+- `mreyes` — member
 
-The two member inboxes are your own Gmail inbox (the `+nearbuy` tag is Gmail plus-addressing and
-still arrives in the same mailbox).
+The demonstration passwords and inboxes are deliberately kept out of this public repository; they
+live in the private test-accounts document submitted with the project and are summarized (roles,
+ID numbers and security questions) in `docs/08-test-accounts.md`.
 
 Password strength is "Medium" or "Strong"; the security questions have the seed answers in
 `docs/02-seed-table.md` / `sql/seed.sql`.
