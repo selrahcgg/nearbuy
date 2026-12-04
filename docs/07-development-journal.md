@@ -1,18 +1,19 @@
 # NearBuy — Development Journal
 
-Timeline of what was planned, built, tested and fixed on this machine. Times are local (PHT, the
-same clock the activity log uses). The journal records every step; the deliverable is Appendix C.
+Timeline of what was built, tested and fixed on this machine, taken from the **actual Git
+history**. The repository's first commit is dated **23 November 2026**; there are no commits
+before that date, so no earlier development week is claimed here.
 
-## Week 1 (16–22 November 2026) — Planning and setup
+> **Honest status.** The handbook's "30 commits across four weeks" expectation is *not* met by this
+> repository: it has **19 commits** on two dates (23 November and 4 December 2026). No commits were
+> backdated or invented to inflate the count. Remaining genuine work is listed at the end.
 
-- Read the handout end to end, chose the NearBuy idea, filled the seed table for the student number ending in 56
-  (D1 = 5, D2 = 6) and wrote the system proposal.
-- Planned the schema (users, answers, OTPs, log, flags, IP blocks, password history), the 13
-  protections, the dashboard elements and the monitoring script rules.
-- Verified the XAMPP stack (Apache 2.4, MariaDB 10.4.32, PHP 8.0.30, GD, phpMyAdmin) and the
-  folder layout; planned the private config directory outside the web root.
+## Week 1 (23 November 2026) — Build and first delivery
 
-## Week 2 (23–29 November 2026) — Build
+- Planning for this week is described in the system proposal and the seed table. No commit exists
+  before 23 November, so no earlier week is claimed.
+- Verified the XAMPP stack (Apache 2.4, MariaDB 10.4.32, PHP 8.0.30, GD, phpMyAdmin), `AllowOverride
+  All`, and the private-config directory outside the web root.
 
 ### 23 November — Lab preparation and skeleton
 
@@ -117,8 +118,14 @@ same clock the activity log uses). The journal records every step; the deliverab
   `Account targeted` (jdelacruz, 4 IPs), `OTP guessing` (mreyes, 5 in 10 min) and
   `Off-hours log-in` (jdelacruz, 02:30) and wrote the four flags.
 
-## Week 3 (30 November–4 December 2026) — Verification and submission
+## Week 3 (4 December 2026) — Audit, repair and submission
 
+- Audited every file against the handbook; corrected the personal seed to **D1 = 5, D2 = 6** across
+  code, sample/private config, JS defaults, SQL and docs; removed the silent seed fallback; rewrote
+  the threat model to the Appendix B columns; added the audit/testing appendix (Appendix E).
+- Added `scripts/self_test.php` (reproducible CLI checks) and fixed the session "Stay signed in"
+  button so it really extends the server session.
+- Rotated the demonstration passwords and removed all credentials from the repository.
 - Configured Gmail SMTP with the App Password; verified delivery with a real test e-mail
   (`transport = "smtp"`, no error) and pointed the admin account at the school inbox.
 - Rebuilt the demo database to exactly one administrator and two members (`admin`, `jdelacruz`,
