@@ -1,45 +1,38 @@
 # NearBuy — Prerequisite Questions
 
-Two things are still pending. Everything else is built, verified and ready to demo.
+## Already configured
 
-## 1. Your real student number
+- **Gmail SMTP**: the App Password is configured in `C:\xampp\nearbuy-private\config.php` and a
+  real test e-mail was delivered (`transport = "smtp"`, no error). Every OTP and alert goes to the
+  account's registered inbox; the spool at `C:\xampp\nearbuy-private\mail\` remains the safety net.
+- **Test accounts**: one administrator and two members — `admin`, `jdelacruz`, `mreyes` — with
+  known passwords and readable inboxes (see `docs/08-test-accounts.md`).
+- **SQL dump**: `sql/nearbuy_dump.sql` (all tables, seeded records).
 
-Please give us your student number (the same format as the handout's seed row, e.g. `2023-00147`).
-Only the last two digits matter; every timer and limit in the system is derived from them:
+## Still to confirm
 
-| Seed value | Formula | Lab default (D1 = 4, D2 = 7) |
-|---|---|---|
-| username length | `6 + D1 % 3` … `16 + D2 % 5` | 7 … 18 |
-| password minimum | `8 + D2 % 4` | 11 |
-| name maximum | `20 + D2` | 27 |
-| lockout after 3 / 6 / 9 | `15 + D1`, `30 + 2·D1`, `60 + 4·D1` | 19 / 38 / 76 s |
-| OTP lifetime | `3 + D2 % 3` | 4 minutes |
-| idle timeout | `5 + D1 % 5` | 9 minutes |
-| IP threshold | `8 + D2` | 15 |
-| Forgot Password after | `2 + D1 % 2` | 2 |
-| questions | `(D2 % 8) + 1` and successors | Q8, Q3, Q5 |
+**Your real student number** for `seed.student_no`. The build, the seed table, the SQL dump and
+the documentation all use the lab default **`2023-00147`** (D1 = 4, D2 = 7 → username 7–18,
+password 11, names 27, lockout 19/38/76 s, OTP 4 min, idle 9 min, IP threshold 15, questions
+Q8/Q3/Q5).
 
-It is already in `C:\xampp\nearbuy-private\config.php` as `2023-00147`; if yours differs, change
-just `seed.student_no` there and re-run `php scripts/make_seed.php` to regenerate `sql/seed.sql`
-(the seeded users' numbers and the activity log can then be re-seeded).
+If your real number differs:
 
-## 2. Gmail address + App Password
+1. Change only `seed.student_no` in `C:\xampp\nearbuy-private\config.php`.
+2. Run `php scripts/make_seed.php` to regenerate `sql/seed.sql`.
+3. Reload the database:
+   `mysql -u root < sql/schema.sql` then `mysql -u root < sql/seed.sql`.
+4. Run `php scripts/monitor.php` and regenerate `sql/nearbuy_dump.sql`.
+5. Regenerate `docs/NearBuy-Documentation.docx`.
 
-We also want the OTP and alert e-mails to go out through Gmail when real credentials exist:
+## Final demo checklist (handout section 18)
 
-1. Sign in to Gmail as your lab account, enable 2-Step Verification, then create an **App Password**
-   (16 characters) for mail — don't reuse your Gmail password here.
-2. Paste the address and the app password into `C:\xampp\nearbuy-private\config.php` under
-   `mail.username` / `mail.password` (and `mail.from_email` if you want a different reply address).
-3. With `transport = 'auto'` the app will now try SMTP; if SMTP is down or blocked, it falls back
-   to the local `.eml` spool, so nothing is lost.
-
-Without this, OTPs are spooled to `C:\xampp\nearbuy-private\mail` and visible in the file system —
-fine for a lab, but the app will not email real addresses by itself.
-
-## What is already done and verified (docs/07-development-journal.md)
-
-- All pages + scripts return HTTP 200 (and the internal folders return 404).
-- Full register → OTP → login (2 steps) → profile flow passes end-to-end.
-- `php scripts/monitor.php` runs and writes flags.
-- 13 protections, the read-only dashboard, Chart.js, .gitignore and the docs are in place.
+- Open the database: no readable password, answer, OTP or encrypted field.
+- JavaScript off → the server still rejects bad input.
+- Fail log-in 3 times → locked; reload, clear cookies, re-enable the button → still refused.
+- Alert e-mail arrives with time, IP and browser.
+- OTP step: typing the profile URL directly sends you back.
+- Change Password URL directly → "Access denied".
+- Wrong OTP 3 times, then the right one → the right one fails (cancelled).
+- `php scripts/monitor.php` detects the four patterns and writes flags.
+- The dashboard shows every element in handout section 13.2.

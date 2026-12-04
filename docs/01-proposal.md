@@ -90,10 +90,8 @@ credentials.
 
 ## What is still pending
 
-- Your real student number (`seed.student_no` in the real config, currently the lab default
-  `2023-00147`).
-- The Gmail address and App Password for OTP e-mails (the real config points at `your.address`;
-  while empty, mail is spooled to `C:\xampp\nearbuy-private\mail`).
-
-See `docs/09-prerequisite-questions.md` — asking before these are supplied is deliberate: the
-build, the demo and everything else on this page is complete without them.
+- Confirm your real student number for `seed.student_no`. The build, the seed table and this
+  document use the lab default `2023-00147`; if your number differs, the seed, the SQL dump and
+  this document must be regenerated.
+- A live run of the demo checklist on demo day (register → verify → login → lockout → reset →
+  dashboard → `php scripts/monitor.php`).

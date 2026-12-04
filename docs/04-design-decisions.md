@@ -152,11 +152,12 @@ lab default `2023-00147` (D1 = 4, D2 = 7) and have not touched it yet — see
 
 Seeded, verified accounts (used to demo the login and the dashboard):
 
-- `admin` / `Admin@NearBuy2026` — role administrator
-- `jdelacruz` / `Juan@NearBuy2026`
-- `mreyes` / `Maria@NearBuy2026`
-- `pgarcia` / `Pedro@NearBuy2026`
-- `lsantos` / `Liza@NearBuy2026`
+- `admin` / `Admin@NearBuy2026` — role administrator — `charlsowen.aradillos@csucc.edu.ph`
+- `jdelacruz` / `Juan@NearBuy2026` — member — `owenaradillos30@gmail.com`
+- `mreyes` / `Maria@NearBuy2026` — member — `owenaradillos30+nearbuy@gmail.com`
+
+The two member inboxes are your own Gmail inbox (the `+nearbuy` tag is Gmail plus-addressing and
+still arrives in the same mailbox).
 
 Password strength is "Medium" or "Strong"; the security questions have the seed answers in
 `docs/02-seed-table.md` / `sql/seed.sql`.

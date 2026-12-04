@@ -10,7 +10,7 @@ defends, and how it was tested.
 | 2 | Cross-site scripting (XSS) | Reflected/stored data printed raw | `htmlspecialchars()` (`ENT_QUOTES`) through `e()` in `php/helpers.php` for every page and every dashboard value; log data is escaped on `dashboard.php`; the JS uses `textContent` only | C | Typed `<script>alert(1)</script>` into the login username and into the dashboard's username filter; the page showed escaped text and no script ran |
 | 3 | CSRF | Browser allows forms to be sent cross-site | A 32-byte random `csrf_token` in every POST form, verified on the server in `nb_require_csrf()`; requests without it get HTTP 400 and a `CSRF_REJECTED` log | A, C | Removed the token with browser tools → the form was rejected (400); same for the logout form |
 | 4 | Username enumeration | "Invalid username" vs "Invalid password" differ, revealing accounts | Identical messages for a wrong username and a wrong password in `login.php` and `forgot_password.php` | C | Compared the two messages side by side — byte-identical |
-| 5 | IP blocking | A single IP guessing many accounts succeeds | 10-minute failure window; at the seeded threshold of 15 failures from one IP, `ip_blocks` blocks it for 10 minutes and logs `IP_BLOCKED` | C | Seeded log contains 12 `LOGIN_FAILED` rows from `203.0.113.45`; `php scripts/monitor.php` wrote the `IP_OVER_THRESHOLD` flag; direct DB check confirmed the row |
+| 5 | IP blocking | A single IP guessing many accounts succeeds | 10-minute failure window; at the seeded threshold of 15 failures from one IP, `ip_blocks` blocks it for 10 minutes and logs `IP_BLOCKED` | C | Seeded log contains 16 `LOGIN_FAILED` rows from `203.0.113.45`; `php scripts/monitor.php` wrote the `IP_OVER_THRESHOLD` flag; direct DB check confirmed the row |
 | 6 | Session hijacking / abuse | Sessions persist; browsers are stealable | `session_regenerate_id(true)` at log-in; HttpOnly + SameSite=Lax + Secure (when HTTPS) cookies; seeded idle timeout enforced server-side on every request; log-out destroys the session | A, C | Idle the session, then reload — the server logged `SESSION_TIMEOUT` and the session is gone; log-out revokes immediately |
 | 7 | Reuse of old passwords | Users reuse passwords | `password_history` keeps the hashes of the last 3 passwords; change refused with "You cannot reuse a recent password." | C | Tried to change to the current password → refused |
 | 8 | Bot form spam | Bots post forms without seeing them | Honeypot field `website` in the registration form: filled → the form is silently rejected and a `HONEYPOT_TRIGGERED` event is logged. Not shown, not validated anywhere else | A | Filled the hidden field and submitted → no account was created, the event was in the log |
@@ -23,9 +23,9 @@ defends, and how it was tested.
 ### Extra testing of the seeded attack data
 
 The seeded log contains planted attacks (from the `203.0.113.45` range and two other IPs): the
-`monitor` script writes `IP_OVER_THRESHOLD`, `ACCOUNT_TARGETED` (`jdelacruz`, 3 IPs),
-`OTP_GUESSING` (`mreyes`, 5 wrong OTPs in 10 minutes) and `OFF_HOURS_LOGIN` (`pgarcia` at 02:30
-A). All of them appear on the dashboard under "Flags" and in `php scripts/monitor.php`'s console
+`monitor` script writes `IP_OVER_THRESHOLD` (`203.0.113.45`, 16 failures), `ACCOUNT_TARGETED`
+(`jdelacruz`, 4 IPs), `OTP_GUESSING` (`mreyes`, 5 wrong OTPs in 10 minutes) and
+`OFF_HOURS_LOGIN` (`jdelacruz` at 02:30 A). All of them appear on the dashboard under "Flags" and in `php scripts/monitor.php`'s console
 summary. The dashboard also shows the freshly generated flags after running the script.
 
 ### Verification of the read-only dashboard
