@@ -22,7 +22,7 @@ $users = [
         'name_extension' => null, 'birthdate' => '1990-01-01', 'age' => 36,
         'purok_street' => 'Rizal Street', 'barangay' => 'Poblacion', 'city_municipality' => 'Butuan City',
         'province' => 'Agusan del Norte', 'country' => 'Philippines', 'zip_code' => '8600',
-        'email' => 'admin@nearbuy.test', 'username' => 'admin', 'password' => 'Admin@NearBuy2026',
+        'email' => 'charlsowen.aradillos@csucc.edu.ph', 'username' => 'admin', 'password' => 'Admin@NearBuy2026',
         'account_type' => 'both', 'mobile_number' => '0917-000-0001',
         'business_name' => 'NearBuy', 'business_category' => 'tech', 'tin' => '000-111-222-000',
         'role' => 'admin', 'answers' => ['adobo', 'admin teacher', 'admin street'],
@@ -32,7 +32,7 @@ $users = [
         'name_extension' => null, 'birthdate' => '1995-06-12', 'age' => 30,
         'purok_street' => 'Mabini Street', 'barangay' => 'San Jose', 'city_municipality' => 'Butuan City',
         'province' => 'Agusan del Norte', 'country' => 'Philippines', 'zip_code' => '8600',
-        'email' => 'juan.delacruz@example.com', 'username' => 'jdelacruz', 'password' => 'Juan@NearBuy2026',
+        'email' => 'owenaradillos30@gmail.com', 'username' => 'jdelacruz', 'password' => 'Juan@NearBuy2026',
         'account_type' => 'customer', 'mobile_number' => '0917-111-2222',
         'business_name' => null, 'business_category' => null, 'tin' => '123-456-789-000',
         'role' => 'user', 'answers' => ['adobo', 'mrs reyes', 'mabini street'],
@@ -42,30 +42,10 @@ $users = [
         'name_extension' => 'Jr.', 'birthdate' => '1992-03-05', 'age' => 34,
         'purok_street' => 'Rizal Street', 'barangay' => 'San Juan', 'city_municipality' => 'Butuan City',
         'province' => 'Agusan del Norte', 'country' => 'Philippines', 'zip_code' => '8600',
-        'email' => 'maria.reyes@example.com', 'username' => 'mreyes', 'password' => 'Maria@NearBuy2026',
+        'email' => 'owenaradillos30+nearbuy@gmail.com', 'username' => 'mreyes', 'password' => 'Maria@NearBuy2026',
         'account_type' => 'owner', 'mobile_number' => '0918-222-3333',
         'business_name' => 'Reyes Sari-Sari Store', 'business_category' => 'retail', 'tin' => '987-654-321-000',
         'role' => 'user', 'answers' => ['sinigang', 'mr santos', 'rizal street'],
-    ],
-    [
-        'id_number' => '2023-0149', 'first_name' => 'Pedro', 'middle_name' => null, 'family_name' => 'Garcia',
-        'name_extension' => null, 'birthdate' => '1988-11-20', 'age' => 37,
-        'purok_street' => 'Sampaguita Street', 'barangay' => 'Agusan Pequeño', 'city_municipality' => 'Butuan City',
-        'province' => 'Agusan del Norte', 'country' => 'Philippines', 'zip_code' => '8600',
-        'email' => 'pedro.garcia@example.com', 'username' => 'pgarcia', 'password' => 'Pedro@NearBuy2026',
-        'account_type' => 'customer', 'mobile_number' => '0919-333-4444',
-        'business_name' => null, 'business_category' => null, 'tin' => null,
-        'role' => 'user', 'answers' => ['pancit', 'mrs cruz', 'sampaguita street'],
-    ],
-    [
-        'id_number' => '2023-0150', 'first_name' => 'Liza', 'middle_name' => 'Cruz', 'family_name' => 'Santos',
-        'name_extension' => null, 'birthdate' => '1999-08-02', 'age' => 27,
-        'purok_street' => 'Acacia Street', 'barangay' => 'Libertad', 'city_municipality' => 'Butuan City',
-        'province' => 'Agusan del Norte', 'country' => 'Philippines', 'zip_code' => '8600',
-        'email' => 'liza.santos@example.com', 'username' => 'lsantos', 'password' => 'Liza@NearBuy2026',
-        'account_type' => 'owner', 'mobile_number' => '0920-444-5555',
-        'business_name' => 'Liza Bakeshop', 'business_category' => 'food', 'tin' => '111-222-333-000',
-        'role' => 'user', 'answers' => ['tinola', 'mrs lim', 'acacia street'],
     ],
 ];
 
@@ -125,7 +105,7 @@ $add('PASSWORD_CHANGED', 'DATE_SUB(NOW(), INTERVAL 10 DAY)', 'mreyes', '2023-014
 $add('ALERT_EMAIL_SENT', 'DATE_SUB(NOW(), INTERVAL 10 DAY)', 'mreyes', '2023-0148', '127.0.0.1', 'Mozilla/5.0 NearBuyDemo', '{"alert":"password_changed"}');
 
 // IP abuse: 12 failures from one address, several usernames (monitor pattern 1 + 2).
-$attackUsers = ['admin', 'root', 'jdelacruz', 'mreyes', 'pgarcia', 'lsantos', 'admin', 'jdelacruz', 'mreyes', 'root', 'test', 'guest'];
+$attackUsers = ['admin', 'root', 'jdelacruz', 'mreyes', 'pgarcia', 'lsantos', 'admin', 'jdelacruz', 'mreyes', 'root', 'test', 'guest', 'admin', 'jdelacruz', 'mreyes', 'root'];
 foreach ($attackUsers as $i => $name) {
     $add('LOGIN_FAILED', 'DATE_SUB(NOW(), INTERVAL ' . (35 - $i) . ' MINUTE)', $name, null, '203.0.113.45',
         'Mozilla/5.0 (X11; Linux x86_64) sqlmap/1.8', '{"phase":"login"}');
@@ -168,7 +148,7 @@ $add('IP_BLOCKED', 'DATE_SUB(NOW(), INTERVAL 70 MINUTE)', null, null, '203.0.113
 
 // Off-hours successful login (monitor pattern 4) — 02:30 today or yesterday, always within 24h.
 $offHours = "DATE_ADD(DATE_SUB(CURDATE(), INTERVAL IF(HOUR(NOW()) < 6, 1, 0) DAY), INTERVAL 150 MINUTE)";
-$add('LOGIN_SUCCESS', $offHours, 'pgarcia', '2023-0149', '198.51.100.30', 'Mozilla/5.0 OffHoursDemo', '{"hour":"02:30"}');
+$add('LOGIN_SUCCESS', $offHours, 'jdelacruz', '2023-0147', '198.51.100.30', 'Mozilla/5.0 OffHoursDemo', '{"hour":"02:30"}');
 
 // Some failed logins spread across the 24-hour chart.
 for ($h = 1; $h <= 20; $h += 2) {
