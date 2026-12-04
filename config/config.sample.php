@@ -32,6 +32,13 @@ return [
         // number: the last two digits give D1 (second-to-last) and D2 (last), which drive
         // every limit and timer. Keep your real number only in the private config.php.
         'student_no' => '2023-00056',
+        // FAKE demonstration passwords, used only when generating sql/seed.sql. Replace them in
+        // the private config.php with the real demo passwords; real values never belong here.
+        'demo_passwords' => [
+            'admin' => 'SampleAdmin123!',
+            'jdelacruz' => 'SampleUser123!',
+            'mreyes' => 'SampleUser456!',
+        ],
     ],
 
     'mail' => [
