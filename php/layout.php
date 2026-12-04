@@ -36,7 +36,8 @@ function nb_render_header(string $page = '', array $opts = []): void
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="<?= e($page) ?>" data-idle-seconds="<?= (int) $idleSeconds ?>"
-      data-warn-seconds="<?= (int) $warnSeconds ?>">
+      data-warn-seconds="<?= (int) $warnSeconds ?>"
+      data-ping-url="<?= e(nb_url('session_ping.php')) ?>">
 <div class="brandbar"><?= e($system) ?></div>
 <header class="site-header">
     <div class="header-inner">

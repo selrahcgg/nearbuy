@@ -343,7 +343,25 @@
         });
         var stay = byId('idle-stay');
         if (stay) {
-            stay.addEventListener('click', markActive);
+            stay.addEventListener('click', function () {
+                markActive();
+                // Tell the server too: the countdown alone does not extend the session.
+                var pingUrl = document.body.getAttribute('data-ping-url') || 'session_ping.php';
+                var tokenInput = idleForm ? idleForm.querySelector('input[name="csrf_token"]') : null;
+                var token = tokenInput ? tokenInput.value : '';
+                if (!pingUrl || !token) {
+                    return;
+                }
+                fetch(pingUrl, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Accept': 'application/json'
+                    },
+                    body: 'csrf_token=' + encodeURIComponent(token)
+                }).catch(function () { /* keep the local timer running regardless */ });
+            });
         }
 
         window.setInterval(function () {
