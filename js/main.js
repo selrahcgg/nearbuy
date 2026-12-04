@@ -144,7 +144,7 @@
             return;
         }
         var form = formOf(input);
-        var minLength = parseInt((form && form.dataset.passwordMin) || '11', 10);
+        var minLength = parseInt((form && form.dataset.passwordMin) || '10', 10);
         var label = meter.querySelector('.strength-label strong');
         input.addEventListener('input', function () {
             var result = passwordStrength(input.value, minLength);
@@ -185,8 +185,8 @@
             usernameStatus.textContent = '';
             usernameStatus.className = 'field-help field-help--standalone';
             var form = formOf(usernameInput);
-            var min = parseInt((form && form.dataset.usernameMin) || '7', 10);
-            var max = parseInt((form && form.dataset.usernameMax) || '18', 10);
+            var min = parseInt((form && form.dataset.usernameMin) || '8', 10);
+            var max = parseInt((form && form.dataset.usernameMax) || '17', 10);
             var value = usernameInput.value.trim();
             if (!value) {
                 return;
@@ -380,7 +380,7 @@
         var value = el.value.trim();
         var label = el.getAttribute('data-label') || 'Name';
         var form = formOf(el);
-        var max = parseInt((form && form.dataset.nameMax) || '27', 10);
+        var max = parseInt((form && form.dataset.nameMax) || '26', 10);
         var required = el.hasAttribute('required');
         if (!value) {
             return required ? requiredMessage(label) : '';
@@ -449,8 +449,8 @@
     function validateUsername(el) {
         var value = el.value.trim();
         var form = formOf(el);
-        var min = parseInt((form && form.dataset.usernameMin) || '7', 10);
-        var max = parseInt((form && form.dataset.usernameMax) || '18', 10);
+        var min = parseInt((form && form.dataset.usernameMin) || '8', 10);
+        var max = parseInt((form && form.dataset.usernameMax) || '17', 10);
         if (!value) {
             return 'Username is required.';
         }
@@ -469,7 +469,7 @@
     function validatePassword(el, strong) {
         var value = el.value;
         var form = formOf(el);
-        var min = parseInt((form && form.dataset.passwordMin) || '11', 10);
+        var min = parseInt((form && form.dataset.passwordMin) || '10', 10);
         if (!value) {
             return 'Password is required.';
         }

@@ -29,14 +29,22 @@ function nb_seed(): array
         return $params;
     }
 
-    $studentNo = (string) nb_config('seed.student_no', '2023-00147');
-    $digits = preg_replace('/\D/', '', $studentNo);
-    if ($digits === null || strlen($digits) < 2) {
-        $digits = '47';
+    // The student number lives in the private config only. Nothing here silently
+    // substitutes another student's number: if it is missing or malformed we stop.
+    $studentNo = (string) nb_config('seed.student_no', '');
+    $digits = preg_replace('/\D/', '', $studentNo) ?? '';
+    if ($studentNo === '' || strlen($digits) < 2) {
+        throw new RuntimeException(
+            'seed.student_no is not configured. Set it in config.php; only the last two '
+            . 'digits matter (D1 = second-to-last, D2 = last).'
+        );
     }
     $d1 = (int) substr($digits, -2, 1);
     $d2 = (int) substr($digits, -1, 1);
 
+    // Values for D1 = 5, D2 = 6 (student number ending in 56):
+    //   username 8-17, password min 10, name max 26, Forgot Password after 3,
+    //   lockout 20/40/80 s, OTP 3 min, idle 5 min, IP threshold 14, questions Q7/Q2/Q4.
     $qA = ($d2 % 8) + 1;
     $qB = (($d2 + 3) % 8) + 1;
     $qC = (($d2 + 5) % 8) + 1;

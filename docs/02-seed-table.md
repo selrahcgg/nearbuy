@@ -1,42 +1,66 @@
-# NearBuy — Seed Table (all values derive from the student number)
+# NearBuy — Personal Seed Table
 
-Handout: only the last two digits of the student number are used — **D1** = second-to-last digit,
-**D2** = last digit.
+**D1 = 5** (second-to-last digit) · **D2 = 6** (last digit).
 
-For the committed/lab student number `2023-00147` (D1 = 4, D2 = 7):
+Only the last two digits of the student number are used. The full number lives only in the private
+config (`C:\xampp\nearbuy-private\config.php`, outside the web root, never committed); the
+committed sample (`config/config.sample.php`) holds the fake value `2023-00056`.
 
-| Seed value | Formula | Value | Handout meaning |
+| Parameter | Formula | Value |
+|---|---|---|
+| D1 | second-to-last digit of the student number | **5** |
+| D2 | last digit of the student number | **6** |
+| Minimum username length | `6 + (D1 % 3)` | **8** |
+| Maximum username length | `16 + (D2 % 5)` | **17** |
+| Minimum password length | `8 + (D2 % 4)` | **10** |
+| Maximum password length | fixed | 64 |
+| Maximum name-field length | `20 + D2` | **26** |
+| Failed log-ins before Forgot Password appears | `2 + (D1 % 2)` | **3** |
+| Lockout tier 1 | `15 + D1` | **20 seconds** |
+| Lockout tier 2 | `30 + (2 × D1)` | **40 seconds** |
+| Lockout tier 3 | `60 + (4 × D1)` | **80 seconds** |
+| OTP expiration | `3 + (D2 % 3)` | **3 minutes** |
+| Idle session timeout | `5 + (D1 % 5)` | **5 minutes** |
+| IP block threshold | `8 + D2` | **14 failures** |
+| IP monitoring window | fixed | 10 minutes |
+| IP block duration | fixed | 10 minutes |
+| Security question A | `(D2 % 8) + 1` | **Q7** |
+| Security question B | `((D2 + 3) % 8) + 1` | **Q2** |
+| Security question C | `((D2 + 5) % 8) + 1` | **Q4** |
+| OTP wrong-entry limit | fixed | 3 (then the code is cancelled) |
+| OTP resend cooldown | fixed | 60 seconds |
+| OTP resend limit | fixed | 3 per 15 minutes |
+
+## Single source of truth
+
+Every value above is computed once, in `php/seed.php` (`nb_seed()`), from `seed.student_no`:
+
+- PHP validation (`php/validation.php`, `php/users.php`, `php/otp.php`, the page handlers) reads
+  `nb_seed()` directly.
+- The browser form receives the same values as `data-*` attributes rendered by `register.php` /
+  `change_password.php`, and `js/main.js` reads them (its own literals are only a last-resort
+  default; the server is authoritative).
+- The SQL generator `scripts/make_seed.php` reads `nb_seed()`, so `sql/seed.sql` and
+  `sql/nearbuy_dump.sql` carry the same values (lock seconds in the log events, IP threshold, and
+  the seeded questions).
+- This document and `docs/NearBuy-Documentation.docx` are generated from the same table.
+
+There is no second hardcoded copy of the seed and no fallback that silently substitutes another
+student's number: if `seed.student_no` is missing or malformed, `nb_seed()` throws and the app
+refuses to run.
+
+## Seeded security questions and answers
+
+The questions come from the project's bank in `php/seed.php` (`nb_auth_question_bank()`):
+
+- **Q7** — What was the name of your elementary school?
+- **Q2** — Who was your best friend in elementary school?
+- **Q4** — What is your mother's maiden first name?
+
+Seeded answers (stored lowercased and hashed; answers are case-insensitive at recovery time):
+
+| Username | Q7 | Q2 | Q4 |
 |---|---|---|---|
-| `student_no` | — | `2023-00147` | Your real number goes here in the live config |
-| `d1` | second-to-last digit | 4 | Derived |
-| `d2` | last digit | 7 | Derived |
-| `username_min` | `6 + (D1 % 3)` | 7 | Minimum username length (handout: 7–18) |
-| `username_max` | `16 + (D2 % 5)` | 18 | Maximum username length |
-| `password_min` | `8 + (D2 % 4)` | 11 | Minimum password length (handout: 11) |
-| `password_max` | 64 | 64 | Maximum password length |
-| `name_max` | `20 + D2` | 27 | Maximum length of any name field (handout: 27) |
-| `forgot_after` | `2 + (D1 % 2)` | 2 | Failed log-ins after which the Forgot Password link appears (handout: 2) |
-| `lock_tier1` | `15 + D1` | 19 | Lockout after 3 failures (handout: 19 s) |
-| `lock_tier2` | `30 + 2·D1` | 38 | Lockout after 6 failures (handout: 38 s) |
-| `lock_tier3` | `60 + 4·D1` | 76 | Lockout after 9 failures (handout: 76 s) |
-| `otp_minutes` | `3 + (D2 % 3)` | 4 | OTP lifetime, stated in the e-mail (handout: 4 min) |
-| `idle_minutes` | `5 + (D1 % 5)` | 9 | Session idle timeout (handout: 9 min) |
-| `ip_threshold` | `8 + D2` | 15 | Failures from one IP within 10 minutes before blocking (handout: 15) |
-| `ip_window_minutes` | 10 | 10 | IP failure window |
-| `ip_block_minutes` | 10 | 10 | IP block duration |
-| `otp_max_attempts` | 3 | 3 | Wrong OTP entries before the code is cancelled |
-| `otp_resend_seconds` | 60 | 60 | Resend cooldown |
-| `otp_resend_limit` | 3 | 3 | Maximum resends per 15 minutes |
-| `otp_resend_window` | 15 | 15 | Resend window |
-| `question_a` | `(D2 % 8) + 1` | 8 | Seeded security question A |
-| `question_b` | `((D2 + 3) % 8) + 1` | 3 | Seeded security question B |
-| `question_c` | `((D2 + 5) % 8) + 1` | 5 | Seeded security question C |
-
-With `2023-00147`: lockout 19/38/76 s, OTP 4 minutes, idle 9 minutes, IP threshold 15,
-Forgot Password after 2 failures, questions Q8 / Q3 / Q5 — every value the handout quotes.
-
-The seeded questions come from `nb_auth_question_bank()` in `php/seed.php`; the seeded test data in
-`sql/seed.sql` uses **question A = Q8, question B = Q3, question C = Q5** and answers
-`adobo` / `mrs reyes` / `mabini street` (lowercased) for `jdelacruz`,
-`sinigang` / `mr santos` / `rizal street` for `mreyes`,
-`adobo` / `admin teacher` / `admin street` for `admin`.
+| `admin` | adobo | admin teacher | admin street |
+| `jdelacruz` | adobo | mrs reyes | mabini street |
+| `mreyes` | sinigang | mr santos | rizal street |

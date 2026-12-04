@@ -28,8 +28,10 @@ return [
     ],
 
     'seed' => [
-        // Your student number — the last two digits produce D1 and D2.
-        'student_no' => '2023-00147',
+        // FAKE sample value (never your real number). Replace it with your own student
+        // number: the last two digits give D1 (second-to-last) and D2 (last), which drive
+        // every limit and timer. Keep your real number only in the private config.php.
+        'student_no' => '2023-00056',
     ],
 
     'mail' => [

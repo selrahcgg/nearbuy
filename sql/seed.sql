@@ -9,46 +9,46 @@ INSERT INTO users (id_number, first_name, middle_name, family_name, name_extensi
         purok_street, barangay, city_municipality, province, country, zip_code, email, username, password_hash,
         account_type, mobile_number, business_name, business_category, tin_encrypted, role, is_verified,
         failed_logins, lockout_tier, locked_until, consent_at, password_changed_at, created_at, updated_at)
-        VALUES ('2023-0001', 'System', NULL, 'Administrator', NULL, '1990-01-01', 36, 'Rizal Street', 'Poblacion', 'Butuan City', 'Agusan del Norte', 'Philippines', '8600', 'charlsowen.aradillos@csucc.edu.ph', 'admin', '$2y$10$g7usnt8nl4xtLsJ5RE4X0eLIbz3RpuKReqNpLKcNi4QbkV3AXeRde', 'both', '0917-000-0001', 'NearBuy', 'tech', 'zNzbFx5vtONnxp13vpHuYaxZbOl1swTzhy0aHvKZRQ8=', 'admin', 1, 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY));
+        VALUES ('2023-0001', 'System', NULL, 'Administrator', NULL, '1990-01-01', 36, 'Rizal Street', 'Poblacion', 'Butuan City', 'Agusan del Norte', 'Philippines', '8600', 'charlsowen.aradillos@csucc.edu.ph', 'admin', '$2y$10$GA/GLW5TntfrnPXS8Cc3XOAkw0D9zWA0MvmycIvHdDXAZvv6I4oLi', 'both', '0917-000-0001', 'NearBuy', 'tech', 'lwEeYl6LWXE1fi4WTMWFYQakK3KinnceQ2/NZhjNzK8=', 'admin', 1, 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY));
 INSERT INTO password_history (id_number, password_hash, created_at)
-        VALUES ('2023-0001', '$2y$10$g7usnt8nl4xtLsJ5RE4X0eLIbz3RpuKReqNpLKcNi4QbkV3AXeRde', DATE_SUB(NOW(), INTERVAL 10 DAY));
+        VALUES ('2023-0001', '$2y$10$GA/GLW5TntfrnPXS8Cc3XOAkw0D9zWA0MvmycIvHdDXAZvv6I4oLi', DATE_SUB(NOW(), INTERVAL 10 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0001', 8, 'What dish did you cook for the first time?', '$2y$10$1hszuzNZivIff.Puqemso.NhkqIEDiPMFp5v8cVwcHiVI.aPvYs3O', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0001', 7, 'What was the name of your elementary school?', '$2y$10$l8VOUF1jrUi59UCgka7wPuH5mkNotc/Pj1jJRg8rmyzbWTvqmjB9C', DATE_SUB(NOW(), INTERVAL 40 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0001', 3, 'Who was your favorite teacher in high school?', '$2y$10$FJPUw5ssw2SBTULus9jXkedjI9A0duRtuFWQmfYoS.qNbnt465Eba', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0001', 2, 'Who was your best friend in elementary school?', '$2y$10$yAQIZTJQtqwmkD2C3y7/JuYrePqqxlNqox53GYa2AhVUomOpK.M/6', DATE_SUB(NOW(), INTERVAL 40 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0001', 5, 'What street did you live on in Grade 1?', '$2y$10$4CAtkbkr3fa7EDvp6Zk9ted3LI.a4g43PhCQXDEhyi1KmvojI7HLy', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0001', 4, 'What is your mother’s maiden first name?', '$2y$10$ovLKy/g6iQaq7F/.qZMjau31x3613vTsN4gCCy8iOEIFx/ZqJ6dKi', DATE_SUB(NOW(), INTERVAL 40 DAY));
 
 INSERT INTO users (id_number, first_name, middle_name, family_name, name_extension, birthdate, age,
         purok_street, barangay, city_municipality, province, country, zip_code, email, username, password_hash,
         account_type, mobile_number, business_name, business_category, tin_encrypted, role, is_verified,
         failed_logins, lockout_tier, locked_until, consent_at, password_changed_at, created_at, updated_at)
-        VALUES ('2023-0147', 'Juan', 'Santos', 'Dela Cruz', NULL, '1995-06-12', 30, 'Mabini Street', 'San Jose', 'Butuan City', 'Agusan del Norte', 'Philippines', '8600', 'owenaradillos30@gmail.com', 'jdelacruz', '$2y$10$03MfLPIMWCKyl7ApEiuWq.Irr3t5poZI8SY9/FaZqSCDqJx29XZQG', 'customer', '0917-111-2222', NULL, NULL, 'z9x9l1Ec/RXAVJ6CfH21gY34KPhYifHPt3m1aqUb6WA=', 'user', 1, 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY));
+        VALUES ('2023-0147', 'Juan', 'Santos', 'Dela Cruz', NULL, '1995-06-12', 30, 'Mabini Street', 'San Jose', 'Butuan City', 'Agusan del Norte', 'Philippines', '8600', 'owenaradillos30@gmail.com', 'jdelacruz', '$2y$10$mzVhpoF7mH2RhjkPpakfCOve0ZJCmBKDcHmfj8zQVNwyfkbRr6csS', 'customer', '0917-111-2222', NULL, NULL, '+7oImf2qeex4kVoU2nwRpRndgoXoUNwyUqLOXzzR3iI=', 'user', 1, 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY));
 INSERT INTO password_history (id_number, password_hash, created_at)
-        VALUES ('2023-0147', '$2y$10$03MfLPIMWCKyl7ApEiuWq.Irr3t5poZI8SY9/FaZqSCDqJx29XZQG', DATE_SUB(NOW(), INTERVAL 10 DAY));
+        VALUES ('2023-0147', '$2y$10$mzVhpoF7mH2RhjkPpakfCOve0ZJCmBKDcHmfj8zQVNwyfkbRr6csS', DATE_SUB(NOW(), INTERVAL 10 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0147', 8, 'What dish did you cook for the first time?', '$2y$10$rsWnIdrzQb.VQXNHorGZTOWB/OLteiby9LJwQUCrzfy65yadkKoZS', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0147', 7, 'What was the name of your elementary school?', '$2y$10$XhN35n7Bd4sHWmEyhWgXDekKZf3L.OtTM3mDk4ubr4gjmxgzxS80S', DATE_SUB(NOW(), INTERVAL 40 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0147', 3, 'Who was your favorite teacher in high school?', '$2y$10$HTQAre9s8SExARUBfQQ2pOla1bHBPXqLxDkpnaPWMwb7pPxpvFtCW', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0147', 2, 'Who was your best friend in elementary school?', '$2y$10$lvaLSgr9SBS57MK6eVPkiugDawF/fSMbHjUZ/eE/WYa70UViVnt6G', DATE_SUB(NOW(), INTERVAL 40 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0147', 5, 'What street did you live on in Grade 1?', '$2y$10$5EFRGSMlOJ4gFlMw.sw0uud.vuR.idUqZ4NTL.G6R/t.D9.WHMTuO', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0147', 4, 'What is your mother’s maiden first name?', '$2y$10$0nVpm1g8wbeukBoLwKTsqeRd86zLfYASBRtDNVlsrk3tUGt2HBHuy', DATE_SUB(NOW(), INTERVAL 40 DAY));
 
 INSERT INTO users (id_number, first_name, middle_name, family_name, name_extension, birthdate, age,
         purok_street, barangay, city_municipality, province, country, zip_code, email, username, password_hash,
         account_type, mobile_number, business_name, business_category, tin_encrypted, role, is_verified,
         failed_logins, lockout_tier, locked_until, consent_at, password_changed_at, created_at, updated_at)
-        VALUES ('2023-0148', 'Maria', 'Lopez', 'Reyes', 'Jr.', '1992-03-05', 34, 'Rizal Street', 'San Juan', 'Butuan City', 'Agusan del Norte', 'Philippines', '8600', 'owenaradillos30+nearbuy@gmail.com', 'mreyes', '$2y$10$6TVoqKf2OYdmXXRNV9JSlu999lDMCM2TMYxQCLnE8FUxH6YrzBZSe', 'owner', '0918-222-3333', 'Reyes Sari-Sari Store', 'retail', 'LQXVF9KgwPBDie7EPpCw+oXn7Jdui+h27jqIcxVjo9k=', 'user', 1, 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY));
+        VALUES ('2023-0148', 'Maria', 'Lopez', 'Reyes', 'Jr.', '1992-03-05', 34, 'Rizal Street', 'San Juan', 'Butuan City', 'Agusan del Norte', 'Philippines', '8600', 'owenaradillos30+nearbuy@gmail.com', 'mreyes', '$2y$10$vCP6.WrNYmMF.l2uWkMB.OxKUxexqMLNaXSrYgk.cSmafw3zPSbkm', 'owner', '0918-222-3333', 'Reyes Sari-Sari Store', 'retail', 'JIKvA7LHjdMZgVRY5Qiba6W4zPGIweiGyRtUc0hRMpQ=', 'user', 1, 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 40 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY));
 INSERT INTO password_history (id_number, password_hash, created_at)
-        VALUES ('2023-0148', '$2y$10$6TVoqKf2OYdmXXRNV9JSlu999lDMCM2TMYxQCLnE8FUxH6YrzBZSe', DATE_SUB(NOW(), INTERVAL 10 DAY));
+        VALUES ('2023-0148', '$2y$10$vCP6.WrNYmMF.l2uWkMB.OxKUxexqMLNaXSrYgk.cSmafw3zPSbkm', DATE_SUB(NOW(), INTERVAL 10 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0148', 8, 'What dish did you cook for the first time?', '$2y$10$Y9ZRuOy9Hxle67sgA0QOAOfSwZmHRC4rovpI1xtEANtk6VDRUJp22', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0148', 7, 'What was the name of your elementary school?', '$2y$10$FtTcPkaw7sAbtWCS8Iqfd.sgj/nqrFDKrcO0ubvMpFJwUoH/BGnIO', DATE_SUB(NOW(), INTERVAL 40 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0148', 3, 'Who was your favorite teacher in high school?', '$2y$10$g31uRQOw1h9Idj9lOC6mveTq6RNcLjCD82dfquw44BmQPlbCT450.', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0148', 2, 'Who was your best friend in elementary school?', '$2y$10$dQsBrJja7rIo.ZV2kUMRTuVUpfgyuKwrglZR54AnEe8TBqSuZwj1u', DATE_SUB(NOW(), INTERVAL 40 DAY));
 INSERT INTO auth_answers (id_number, question_id, question_text, answer_hash, created_at)
-            VALUES ('2023-0148', 5, 'What street did you live on in Grade 1?', '$2y$10$gJwWY8sLQuRctG675xPT..b4EE.Pp28SSuOovrwy4nu.WdgTixp3u', DATE_SUB(NOW(), INTERVAL 40 DAY));
+            VALUES ('2023-0148', 4, 'What is your mother’s maiden first name?', '$2y$10$Z1WX6bgWGrTrQhUSNtEXC..L/yEkagBUDAbuSUef29u/CVpnzF4vm', DATE_SUB(NOW(), INTERVAL 40 DAY));
 
 INSERT INTO ip_blocks (ip_address, failure_count, first_failure_at, last_failure_at, blocked_until, created_at)
-    VALUES ('203.0.113.45', 15, DATE_SUB(NOW(), INTERVAL 8 MINUTE), DATE_SUB(NOW(), INTERVAL 2 MINUTE),
+    VALUES ('203.0.113.45', 14, DATE_SUB(NOW(), INTERVAL 8 MINUTE), DATE_SUB(NOW(), INTERVAL 2 MINUTE),
     DATE_ADD(NOW(), INTERVAL 7 MINUTE), DATE_SUB(NOW(), INTERVAL 8 MINUTE));
 
 INSERT INTO activity_log (event_type, username_typed, user_id, ip_address, user_agent, details, created_at) VALUES
@@ -91,11 +91,11 @@ INSERT INTO activity_log (event_type, username_typed, user_id, ip_address, user_
 ('CAPTCHA_FAILED', NULL, NULL, '192.0.2.99', 'Mozilla/5.0 AttackDemo', '{"form":"login","reason":"wrong"}', DATE_SUB(NOW(), INTERVAL 5 MINUTE)),
 ('CSRF_REJECTED', NULL, NULL, '192.0.2.99', 'Mozilla/5.0 AttackDemo', '{"details":"Missing or invalid CSRF token"}', DATE_SUB(NOW(), INTERVAL 4 MINUTE)),
 ('HONEYPOT_TRIGGERED', NULL, NULL, '192.0.2.98', 'Mozilla/5.0 BotDemo', '{"field":"website"}', DATE_SUB(NOW(), INTERVAL 4 MINUTE)),
-('LOCKOUT_TIER_1', 'jdelacruz', '2023-0147', '198.51.100.11', 'Mozilla/5.0 AttackDemo', '{"failed_attempts":3,"lock_seconds":19}', DATE_SUB(NOW(), INTERVAL 2 HOUR)),
+('LOCKOUT_TIER_1', 'jdelacruz', '2023-0147', '198.51.100.11', 'Mozilla/5.0 AttackDemo', '{"failed_attempts":3,"lock_seconds":20}', DATE_SUB(NOW(), INTERVAL 2 HOUR)),
 ('ALERT_EMAIL_SENT', 'jdelacruz', '2023-0147', '127.0.0.1', 'NearBuyMailer', '{"alert":"lockout","tier":1,"failed_attempts":3}', DATE_SUB(NOW(), INTERVAL 2 HOUR)),
-('LOCKOUT_TIER_2', 'jdelacruz', '2023-0147', '198.51.100.12', 'Mozilla/5.0 AttackDemo', '{"failed_attempts":6,"lock_seconds":38}', DATE_SUB(NOW(), INTERVAL 90 MINUTE)),
-('LOCKOUT_TIER_3', 'jdelacruz', '2023-0147', '198.51.100.13', 'Mozilla/5.0 AttackDemo', '{"failed_attempts":9,"lock_seconds":76}', DATE_SUB(NOW(), INTERVAL 80 MINUTE)),
-('IP_BLOCKED', NULL, NULL, '203.0.113.45', 'Mozilla/5.0 AttackDemo', '{"threshold":15,"block_minutes":10}', DATE_SUB(NOW(), INTERVAL 70 MINUTE)),
+('LOCKOUT_TIER_2', 'jdelacruz', '2023-0147', '198.51.100.12', 'Mozilla/5.0 AttackDemo', '{"failed_attempts":6,"lock_seconds":40}', DATE_SUB(NOW(), INTERVAL 90 MINUTE)),
+('LOCKOUT_TIER_3', 'jdelacruz', '2023-0147', '198.51.100.13', 'Mozilla/5.0 AttackDemo', '{"failed_attempts":9,"lock_seconds":80}', DATE_SUB(NOW(), INTERVAL 80 MINUTE)),
+('IP_BLOCKED', NULL, NULL, '203.0.113.45', 'Mozilla/5.0 AttackDemo', '{"threshold":14,"block_minutes":10}', DATE_SUB(NOW(), INTERVAL 70 MINUTE)),
 ('LOGIN_SUCCESS', 'jdelacruz', '2023-0147', '198.51.100.30', 'Mozilla/5.0 OffHoursDemo', '{"hour":"02:30"}', DATE_ADD(DATE_SUB(CURDATE(), INTERVAL IF(HOUR(NOW()) < 6, 1, 0) DAY), INTERVAL 150 MINUTE)),
 ('LOGIN_FAILED', 'unknown1', NULL, '198.51.100.41', 'Mozilla/5.0 ChartDemo', '{"phase":"login"}', DATE_SUB(NOW(), INTERVAL 1 HOUR)),
 ('LOGIN_FAILED', 'unknown3', NULL, '198.51.100.43', 'Mozilla/5.0 ChartDemo', '{"phase":"login"}', DATE_SUB(NOW(), INTERVAL 3 HOUR)),
