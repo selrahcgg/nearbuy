@@ -5,7 +5,7 @@ history**. The repository's first commit is dated **23 November 2026**; there ar
 before that date, so no earlier development week is claimed here.
 
 > **Honest status.** The handbook's "30 commits across four weeks" expectation is *not* met by this
-> repository: it has **19 commits** on two dates (23 November and 4 December 2026). No commits were
+> repository: it has **23 commits** on two dates (23 November and 4 December 2026). No commits were
 > backdated or invented to inflate the count. Remaining genuine work is listed at the end.
 
 ## Week 1 (23 November 2026) — Build and first delivery
